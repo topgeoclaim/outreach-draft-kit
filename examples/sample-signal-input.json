@@ -1,0 +1,11 @@
+{
+  "url": "https://example.com/",
+  "rule_score": 35,
+  "score_note": "rule count, not a ranking or citation prediction",
+  "gaps": [
+    "No llms.txt file found at site root",
+    "No sitemap.xml found at site root",
+    "No JSON-LD structured data detected on homepage",
+    "Missing meta description tag"
+  ]
+}

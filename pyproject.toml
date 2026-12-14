@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "topgeoclaim-outreach-draft-kit"
+version = "0.1.0"
+description = "Optional human-approved outreach draft kit for public website readiness signals (drafts only, no auto-sending)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+outreach-draft-kit = "outreach_draft_kit.cli:main"
+outreach-draft-mcp = "outreach_draft_kit.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["outreach_draft_kit*"]

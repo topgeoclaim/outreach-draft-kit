@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="SignalOS Outreach Draft Kit — optional extension, drafts only, human confirms each, no auto mass send">
+  <rect x="0" y="0" width="1200" height="360" rx="16" fill="#233D4C"/>
+  <rect x="72" y="42" width="1056" height="276" rx="12" fill="#1B303C" stroke="#355365" stroke-width="2"/>
+
+  <!-- Top eyebrow tag -->
+  <rect x="108" y="76" width="290" height="32" rx="6" fill="#233D4C" stroke="#355365" stroke-width="1.5"/>
+  <text x="124" y="97" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ACC8A2" letter-spacing="1.2">SIGNALOS OPTIONAL EXTENSION</text>
+
+  <!-- Main Title -->
+  <text x="108" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#F7EEE3">Outreach Draft Kit</text>
+  <text x="108" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#CBDDE9">Turn public website readiness signals into human-approved English drafts.</text>
+
+  <!-- Bottom 3 trust pills -->
+  <rect x="108" y="238" width="188" height="40" rx="8" fill="#FD802E"/>
+  <text x="202" y="264" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1B303C">DRAFTS ONLY</text>
+
+  <rect x="312" y="238" width="232" height="40" rx="8" fill="#233D4C" stroke="#355365" stroke-width="1.5"/>
+  <text x="428" y="264" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#F7EEE3">HUMAN CONFIRMS EACH</text>
+
+  <rect x="560" y="238" width="230" height="40" rx="8" fill="#233D4C" stroke="#355365" stroke-width="1.5"/>
+  <text x="675" y="264" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#ACC8A2">SHA-256 LOCKED</text>
+
+  <!-- Right workflow schematic box -->
+  <rect x="826" y="76" width="266" height="202" rx="10" fill="#233D4C" stroke="#355365" stroke-width="1.5"/>
+  <text x="850" y="108" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#CBDDE9">LOCAL WORKFLOW</text>
+  <line x1="850" y1="120" x2="1068" y2="120" stroke="#355365" stroke-width="1"/>
+  <text x="850" y="150" font-family="Consolas, monospace" font-size="15" fill="#F7EEE3">1. Public Signal JSON</text>
+  <text x="850" y="184" font-family="Consolas, monospace" font-size="15" fill="#F7EEE3">2. English Draft File</text>
+  <text x="850" y="218" font-family="Consolas, monospace" font-size="15" fill="#ACC8A2">3. Human Approve + Hash</text>
+  <text x="850" y="254" font-family="Consolas, monospace" font-size="13" fill="#CBDDE9">No SMTP · No Auto-Send</text>
+</svg>

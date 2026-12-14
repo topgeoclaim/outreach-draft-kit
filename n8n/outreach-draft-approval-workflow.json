@@ -1,0 +1,94 @@
+{
+  "name": "SignalOS Outreach Draft & Human Review (Draft-Only)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Draft-Only Safeguard\nOptional extension: drafts only, human confirms each, no auto mass send.\n\n- Uses sample public signal data (example.com) by default.\n- Strips URL credentials, query strings, and fragments before drafting.\n- Contains ZERO email-sending nodes and ZERO credentials.\n- Export or copy approved drafts manually after human review.",
+        "height": 230,
+        "width": 390
+      },
+      "id": "note-safeguard",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [200, 40]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sample-url",
+              "name": "url",
+              "value": "https://example.com/",
+              "type": "string"
+            },
+            {
+              "id": "sample-recipient",
+              "name": "recipient_label",
+              "value": "Sample Procurement Team",
+              "type": "string"
+            },
+            {
+              "id": "sample-gaps",
+              "name": "gaps",
+              "value": "[\"Missing llms.txt\", \"Missing sitemap.xml\", \"No JSON-LD structured data detected\"]",
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "id": "sample-signal",
+      "name": "Sample Public Signal (example.com)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json || {};\nconst stripCtrl = (s, maxLen) => String(s || '').replace(/[\\x00-\\x1f\\x7f]+/g, ' ').trim().slice(0, maxLen);\nconst sanitizeUrl = (raw) => {\n  const cleaned = String(raw || '').replace(/[\\x00-\\x1f\\x7f]+/g, '').trim();\n  const m = /^(https?):\\/\\/([^/?#]*)([^?#]*)/i.exec(cleaned);\n  if (!m) return { url: 'https://example.com/', host: 'example.com' };\n  const scheme = m[1].toLowerCase();\n  const auth = m[2].includes('@') ? m[2].slice(m[2].lastIndexOf('@') + 1) : m[2];\n  const hp = /^([a-z0-9.-]+)(?::(\\d{1,5}))?$/i.exec(auth);\n  if (!hp) return { url: 'https://example.com/', host: 'example.com' };\n  const host = hp[1].toLowerCase();\n  const portNum = hp[2] ? Number(hp[2]) : null;\n  if (portNum !== null && (portNum < 1 || portNum > 65535)) return { url: 'https://example.com/', host: 'example.com' };\n  const port = portNum && !((scheme === 'http' && portNum === 80) || (scheme === 'https' && portNum === 443)) ? ':' + portNum : '';\n  const path = m[3] || '/';\n  return { url: scheme + '://' + host + port + path, host };\n};\n\nconst parsed = sanitizeUrl(item.url);\nconst targetUrl = parsed.url;\nconst host = parsed.host;\nconst recipient = stripCtrl(item.recipient_label, 80) || 'Sample Contact';\nconst gaps = Array.isArray(item.gaps) ? item.gaps.slice(0, 4).map(g => stripCtrl(g, 140)).filter(Boolean) : [];\nconst bullets = gaps.map(g => `- ${g}`).join('\\n');\n\nconst subject = stripCtrl(`Public website readability notes for ${host}`, 120);\nconst body = [\n  `Hi ${recipient},`,\n  '',\n  `While reviewing public technical signals on ${host}, we noted a few public readability items:`,\n  bullets,\n  '',\n  'You can inspect the public readability checklist at https://app.topgeoclaim.com.',\n  '',\n  'Would you like a short summary of the page fields to update?',\n  '',\n  'Best regards,',\n  'Your Team'\n].join('\\n');\n\nreturn [{\n  json: {\n    status: 'pending_human_review',\n    sent: false,\n    auto_send_enabled: false,\n    disclosure: 'Optional extension · drafts only · human confirms each · no auto mass send.',\n    target_url: targetUrl,\n    subject,\n    body\n  }\n}];"
+      },
+      "id": "build-draft",
+      "name": "Build English Draft (No Sending)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample Public Signal (example.com)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Public Signal (example.com)": {
+      "main": [
+        [
+          {
+            "node": "Build English Draft (No Sending)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

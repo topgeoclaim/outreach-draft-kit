@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "topgeoclaim-outreach-draft-kit",
+  "title": "TopGEOClaim Outreach Draft Kit (Draft-Only)",
+  "description": "Optional offline extension that turns public website readiness signals into human-reviewable English outreach drafts. Drafts only; human confirms each; no auto mass send.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "transport": {
+    "type": "stdio",
+    "command": "python",
+    "args": ["-m", "outreach_draft_kit.mcp_server"]
+  },
+  "capabilities": {
+    "network": false,
+    "sendsEmail": false,
+    "humanApprovalRequired": true
+  }
+}
